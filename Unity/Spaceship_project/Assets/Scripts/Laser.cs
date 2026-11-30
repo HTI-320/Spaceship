@@ -3,7 +3,7 @@ using UnityEngine;
 public class Laser : MonoBehaviour
 {
     public float speed = 60f;
-    public float lifetime = 3f;
+    public float lifetime = 6f;
     public int damage = 1;
 
     void Start()

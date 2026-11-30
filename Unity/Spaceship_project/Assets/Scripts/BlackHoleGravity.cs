@@ -13,16 +13,32 @@ public class BlackHoleGravity : MonoBehaviour
 
     private Vector3 gravityVelocity;
 
-    void LateUpdate()
+    void Start()
     {
         if (target == null)
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null)
+            {
+                target = playerObj.transform;
+            }
+        }
+    }
+
+    void LateUpdate()
+    {
+        if (target == null || !target.CompareTag("Player"))
             return;
 
         Vector3 direction = transform.position - target.position;
         float distance = direction.magnitude;
 
         if (distance >= influenceRadius || distance < 0.1f)
+        {
+            // Clear leftover pull momentum once the player escapes the radius
+            gravityVelocity = Vector3.zero;
             return;
+        }
 
         direction.Normalize();
 

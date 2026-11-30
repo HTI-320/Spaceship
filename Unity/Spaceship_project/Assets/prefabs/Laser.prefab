@@ -154,4 +154,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Laser
   speed: 60
-  lifetime: 3
+  lifetime: 8
+  damage: 1

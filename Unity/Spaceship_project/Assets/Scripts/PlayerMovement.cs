@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using TMPro;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
@@ -21,10 +23,45 @@ public class PlayerMovement : MonoBehaviour
     private float yawInput;
     private float pitchInput;
 
+    [Header("Boost Settings")]
+    public Key boostKey = Key.Space;
+    public float boostMultiplier = 3f;
+    public float boostDuration = 3f;
+    public float boostCooldown = 10f;
+    public TMP_Text boostText;
+
+    private float currentMultiplier = 1f;
+    private bool canBoost = true;
+
+    [Header("Boost Visual Effects")]
+    public TrailRenderer[] boostTrails;
+    public ParticleSystem[] thrusterParticles;
+    public Light[] thrusterLights;
+    public float normalStartSpeed = 5f;
+    public float boostStartSpeed = 18f;
+    public float normalLightIntensity = 2f;
+    public float boostLightIntensity = 8f;
+
+
+
+
+    void Start()
+    {
+        if (boostText != null)
+        {
+            boostText.text = "Boost: READY";
+        }
+    }
+
     void Update()
     {
         if (Keyboard.current == null)
             return;
+
+        if (Keyboard.current != null && Keyboard.current[boostKey].wasPressedThisFrame && canBoost)
+        {
+            StartCoroutine(BoostRoutine());
+        }
 
         yawInput = 0f;
         pitchInput = 0f;
@@ -61,7 +98,7 @@ public class PlayerMovement : MonoBehaviour
         // Move forward if space key is pressed
         //if (Keyboard.current.spaceKey.isPressed)
        // {
-        transform.position += transform.forward * moveSpeed * Time.deltaTime;
+        transform.position += transform.forward * moveSpeed * currentMultiplier * Time.deltaTime;
        // }
     }
 
@@ -74,4 +111,85 @@ public class PlayerMovement : MonoBehaviour
             currentBank
         );
     }
+
+    IEnumerator BoostRoutine()
+    {
+        canBoost = false;
+        currentMultiplier = boostMultiplier; // Triples speed (3x)
+
+        SetTrailsEmitting(true);
+        SetThrusterFlare(true);
+
+        if (boostText != null)
+        {
+            boostText.text = "Boost: ACTIVE!";
+        }
+
+        // Keep triple speed for 3 seconds
+        yield return new WaitForSeconds(boostDuration);
+
+        // Return to normal speed
+        currentMultiplier = 1f;
+
+        SetTrailsEmitting(false);
+        SetThrusterFlare(false);
+
+        // 10-second cooldown countdown
+        float cooldownTimer = boostCooldown;
+        while (cooldownTimer > 0f)
+        {
+            if (boostText != null)
+            {
+                boostText.text = "Boost: " + cooldownTimer.ToString("F1") + "s";
+            }
+
+            cooldownTimer -= Time.deltaTime;
+            yield return null;
+        }
+
+        canBoost = true;
+
+        if (boostText != null)
+        {
+            boostText.text = "Boost: READY";
+        }
+    }
+
+    void SetTrailsEmitting(bool state)
+    {
+        if (boostTrails == null) return;
+
+        foreach (TrailRenderer trail in boostTrails)
+        {
+            if (trail != null)
+            {
+                trail.emitting = state;
+            }
+        }
+    }
+
+    void SetThrusterFlare(bool boosting)
+    {
+        if (thrusterParticles != null)
+        {
+            foreach (ParticleSystem ps in thrusterParticles)
+            {
+                if (ps == null) continue;
+                var main = ps.main;
+                main.startSpeed = boosting ? boostStartSpeed : normalStartSpeed;
+            }
+        }
+
+        if (thrusterLights != null)
+        {
+            foreach (Light l in thrusterLights)
+            {
+                if (l != null)
+                {
+                    l.intensity = boosting ? boostLightIntensity : normalLightIntensity;
+                }
+            }
+        }
+    }
+
 }
