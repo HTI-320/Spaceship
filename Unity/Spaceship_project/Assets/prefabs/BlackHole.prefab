@@ -5208,7 +5208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlackHoleGravity
   target: {fileID: 0}
-  influenceRadius: 40
+  influenceRadius: 60
   gravityStrength: 50
   maxPullSpeed: 10
 --- !u!114 &981010253368779786

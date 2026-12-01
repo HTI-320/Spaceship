@@ -38,7 +38,7 @@ public class PlayerHealth : MonoBehaviour
             Instantiate(impact, transform.position, transform.rotation);
             Destroy(other.gameObject);
         }
-        else if (other.CompareTag("BlackHole"))
+        else if (other.CompareTag("BlackHole") || other.CompareTag("BigPlanet"))
         {
             TakeDamage(maxHealth); // Instant Game Over
         }
