@@ -3,7 +3,6 @@ using UnityEngine;
 public class StartGame : MonoBehaviour
 {
     public GameObject startMenuUI;
-
     void Start()
     {
         Time.timeScale = 0f;

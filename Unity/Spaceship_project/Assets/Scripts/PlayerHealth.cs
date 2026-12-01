@@ -5,7 +5,7 @@ public class PlayerHealth : MonoBehaviour
 {
     public int maxHealth = 3;
     public GameObject gameOverUI;
-
+    public GameObject impact;
     private int currentHealth;
 
     void Start()
@@ -33,10 +33,17 @@ public class PlayerHealth : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        
         if (other.CompareTag("Asteroid"))
         {
             TakeDamage(1);
+            // instantiate the particle effect
+            Instantiate(impact, transform.position, transform.rotation);
             Destroy(other.gameObject);
+        }
+        else if (other.CompareTag("BlackHole") || other.CompareTag("BigPlanet"))
+        {
+            TakeDamage(maxHealth); // Instant Game Over
         }
     }
 
@@ -63,6 +70,12 @@ public class PlayerHealth : MonoBehaviour
 
     public void RestartGame()
     {
+        Invoke(nameof(LoadNextScene), 0.4f);
+        
+    }
+    void LoadNextScene()
+    {
+        // Runs after 1 second
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
