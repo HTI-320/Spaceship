@@ -336,7 +336,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 15303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: f996659599dd674468ef276955902366, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -410,3 +410,4 @@ MonoBehaviour:
   health: 6
   scoreValue: 100
   healthBarFill: {fileID: 7214146944591142319}
+  onCollectEffect: {fileID: 2303364824584123683, guid: d5d15c2a1dc6ee747aa29ec7ae7a0228, type: 3}

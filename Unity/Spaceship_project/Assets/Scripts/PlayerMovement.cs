@@ -41,8 +41,7 @@ public class PlayerMovement : MonoBehaviour
     public float boostStartSpeed = 18f;
     public float normalLightIntensity = 2f;
     public float boostLightIntensity = 8f;
-
-
+    public GameObject boostFX;
 
 
     void Start()
@@ -124,7 +123,8 @@ public class PlayerMovement : MonoBehaviour
         {
             boostText.text = "Boost: ACTIVE!";
         }
-
+        // instantiate the particle effect
+        Instantiate(boostFX, transform.position, transform.rotation);
         // Keep triple speed for 3 seconds
         yield return new WaitForSeconds(boostDuration);
 

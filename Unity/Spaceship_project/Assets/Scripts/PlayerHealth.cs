@@ -5,7 +5,7 @@ public class PlayerHealth : MonoBehaviour
 {
     public int maxHealth = 3;
     public GameObject gameOverUI;
-
+    public GameObject impact;
     private int currentHealth;
 
     void Start()
@@ -34,6 +34,8 @@ public class PlayerHealth : MonoBehaviour
         if (other.CompareTag("Asteroid"))
         {
             TakeDamage(1);
+            // instantiate the particle effect
+            Instantiate(impact, transform.position, transform.rotation);
             Destroy(other.gameObject);
         }
         else if (other.CompareTag("BlackHole"))

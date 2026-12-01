@@ -6,7 +6,7 @@ public class Asteroid : MonoBehaviour
     public int health = 1;
     public int scoreValue = 1;
     public Image healthBarFill;
-
+    public GameObject onCollectEffect;
     private int maxHealth;
 
     void Start()
@@ -29,6 +29,8 @@ public class Asteroid : MonoBehaviour
             {
                 ScoreManager.instance.AddScore(scoreValue);
             }
+            // instantiate the particle effect
+            Instantiate(onCollectEffect, transform.position, transform.rotation);
 
             Destroy(gameObject);
         }
