@@ -61,7 +61,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void RestartGame()
     {
-        Invoke(nameof(LoadNextScene), 0.25f);
+        Invoke(nameof(LoadNextScene), 0.4f);
         
     }
     void LoadNextScene()

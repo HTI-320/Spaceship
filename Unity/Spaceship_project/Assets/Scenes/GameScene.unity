@@ -11000,7 +11000,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 3
   gameOverUI: {fileID: 1257130786}
-  impact: {fileID: 2303364824584123683, guid: d5d15c2a1dc6ee747aa29ec7ae7a0228, type: 3}
+  impact: {fileID: 2303364824584123683, guid: afa80b6e9d842c640ad1adee373f991c, type: 3}
 --- !u!65 &761734363
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11376,10 +11376,10 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: a37f44cbf8c2a7443a3c361efa2f233a, type: 3}
+  m_Resource: {fileID: 8300000, guid: 0bd05763df902854a80475577a26666a, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.3
-  m_Pitch: 3
+  m_Volume: 0.2
+  m_Pitch: 0.9
   Loop: 0
   Mute: 0
   Spatialize: 0

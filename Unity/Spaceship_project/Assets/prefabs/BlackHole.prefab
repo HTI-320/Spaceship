@@ -5096,7 +5096,7 @@ MonoBehaviour:
   health: 80
   scoreValue: 5000
   healthBarFill: {fileID: 7672159862009080987}
-  onCollectEffect: {fileID: 0}
+  onCollectEffect: {fileID: 2303364824584123683, guid: 120c5f6756e1389489fce537f86f47dd, type: 3}
 --- !u!1 &6763303317265866842
 GameObject:
   m_ObjectHideFlags: 0
