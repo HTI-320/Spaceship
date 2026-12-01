@@ -61,6 +61,12 @@ public class PlayerHealth : MonoBehaviour
 
     public void RestartGame()
     {
+        Invoke(nameof(LoadNextScene), 0.25f);
+        
+    }
+    void LoadNextScene()
+    {
+        // Runs after 1 second
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
