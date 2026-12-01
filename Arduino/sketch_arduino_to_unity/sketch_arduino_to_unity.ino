@@ -50,6 +50,7 @@ const byte digitPatterns[10] = {
 
 int health = 3;                 // näytetään LCD:llä
 int score = 0;                  // näytetään 7-segmentillä
+String boostStatus  = "Ready";
 byte displayBuffer[4] = {0, 0, 0, 0};
 int currentDigit = 0;
 unsigned long lastDisplayMicros = 0;
@@ -114,7 +115,7 @@ void sendJoysticks()
     Serial.println(fire2);
 }
 
-// Vastaanottaa rivit: H<luku> (health) ja S<luku> (score)
+// Vastaanottaa rivit: H<luku> (health), S<luku> (score) ja B<teksti> (boostStatus)
 void readIncoming()
 {
     while (Serial.available() > 0)
@@ -140,6 +141,11 @@ void readIncoming()
                     score = value;
                     setNumber(score);  // 7-segment
                 }
+                else if (cmd == 'B') {
+                    boostStatus = inputLine.substring(1);
+                        showBoost();
+                }
+
             }
 
             inputLine = "";
@@ -154,14 +160,22 @@ void readIncoming()
 // ---------- LCD ----------
 void showHealth()
 {
-    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("                ");
+
+    lcd.setCursor(0, 0);
     lcd.print("Health: ");
     lcd.print(health);
+}
 
-    // Palkki toiselle riville (max 16 lohkoa)
+void showBoost()
+{
     lcd.setCursor(0, 1);
-    for (int i = 0; i < constrain(health, 0, 16); i++)
-        lcd.write((byte)255);   // täysi lohko
+    lcd.print("                ");
+
+    lcd.setCursor(0, 1);
+    lcd.print("Boost: ");
+    lcd.print(boostStatus);
 }
 
 // ---------- 7-segment ----------

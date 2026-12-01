@@ -37,6 +37,7 @@ public class ArduinoInput : MonoBehaviour
 
     bool prevFire1, prevFire2;
     int lastHealth = 3, lastScore = 0;
+    string lastBoost = "Ready";
 
     void Awake()
     {
@@ -79,6 +80,7 @@ public class ArduinoInput : MonoBehaviour
         yield return new WaitForSeconds(2f);
         SendHealth(lastHealth, true);
         SendScore(lastScore, true);
+        SendBoost(lastBoost, true);
     }
 
     void ReadLoop()
@@ -139,6 +141,13 @@ public class ArduinoInput : MonoBehaviour
         if (!force && health == lastHealth) return;
         lastHealth = health;
         Write("H" + health);
+    }
+
+    public void SendBoost(string status, bool force = false)
+    {
+        if (!force && status == lastBoost) return;
+        lastBoost = status;
+        Write("B" + status);
     }
 
     public void SendScore(int score, bool force = false)

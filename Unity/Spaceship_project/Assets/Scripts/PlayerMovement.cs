@@ -46,18 +46,17 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
-        if (boostText != null)
-        {
-            boostText.text = "Boost: READY";
-        }
+        UpdateBoostStatus("Ready");
     }
 
     void Update()
     {
-        if (Keyboard.current == null)
-            return;
+        bool keyboardBoostPressed = Keyboard.current != null &&
+            Keyboard.current[boostKey].wasPressedThisFrame;
+        bool joystickBoostPressed = ArduinoInput.Instance != null &&
+            ArduinoInput.Instance.Fire1Down;
 
-        if (Keyboard.current != null && Keyboard.current[boostKey].wasPressedThisFrame && canBoost)
+        if ((keyboardBoostPressed || joystickBoostPressed) && canBoost)
         {
             StartCoroutine(BoostRoutine());
         }
@@ -131,10 +130,8 @@ public class PlayerMovement : MonoBehaviour
         SetTrailsEmitting(true);
         SetThrusterFlare(true);
 
-        if (boostText != null)
-        {
-            boostText.text = "Boost: ACTIVE!";
-        }
+        UpdateBoostStatus("ACTIVE");
+
         // instantiate the particle effect
         Instantiate(boostFX, transform.position, transform.rotation);
         // Keep triple speed for 3 seconds
@@ -150,21 +147,19 @@ public class PlayerMovement : MonoBehaviour
         float cooldownTimer = boostCooldown;
         while (cooldownTimer > 0f)
         {
-            if (boostText != null)
-            {
-                boostText.text = "Boost: " + cooldownTimer.ToString("F1") + "s";
-            }
-
+            UpdateBoostStatus(
+                cooldownTimer.ToString( 
+                "F1",  
+                System.Globalization.CultureInfo.InvariantCulture
+                ) + "s"
+            );
             cooldownTimer -= Time.deltaTime;
             yield return null;
         }
 
         canBoost = true;
-
-        if (boostText != null)
-        {
-            boostText.text = "Boost: READY";
-        }
+        
+        UpdateBoostStatus("Ready");
     }
 
     void SetTrailsEmitting(bool state)
@@ -177,6 +172,19 @@ public class PlayerMovement : MonoBehaviour
             {
                 trail.emitting = state;
             }
+        }
+    }
+
+    void UpdateBoostStatus(string status)
+    {
+        if (boostText != null)
+        {
+            boostText.text = "Boost: " + status;
+        }
+
+        if (ArduinoInput.Instance != null)
+        {
+            ArduinoInput.Instance.SendBoost(status);
         }
     }
 
