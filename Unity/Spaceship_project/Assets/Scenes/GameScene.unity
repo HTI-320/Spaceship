@@ -10754,63 +10754,6 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
---- !u!1001 &750632783
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.65501654
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 57.909466
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5064257524277852883, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5751093779960149702, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
-      propertyPath: m_Name
-      value: AsteroidBig
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 60cf49b418609dc4795126b8e27b1e2f, type: 3}
 --- !u!1 &760380391
 GameObject:
   m_ObjectHideFlags: 0
@@ -11239,7 +11182,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Click Right Stick: Continue'
+  m_text: 'Press Right Stick: Menu'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -11261,12 +11204,12 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
+  m_TextStyleHashCode: 93368250
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 23.95
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -11438,7 +11381,7 @@ AudioSource:
   m_Resource: {fileID: 8300000, guid: 0bd05763df902854a80475577a26666a, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.1
-  m_Pitch: 1
+  m_Pitch: 0.6
   Loop: 0
   Mute: 0
   Spatialize: 0
@@ -11570,63 +11513,6 @@ MonoBehaviour:
   maxBankAngle: 60
   maxPitchAngle: 60
   bankSmoothness: 4
---- !u!1001 &1090964998
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.19092676
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 18.61
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6704691128403397457, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_Name
-      value: Asteroid
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
 --- !u!1 &1125185172
 GameObject:
   m_ObjectHideFlags: 0
@@ -17000,7 +16886,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Click Right Stick: Start'
+  m_text: 'Press Right Stick: Start'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -17022,12 +16908,12 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
+  m_TextStyleHashCode: 93368250
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 24.8
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -33221,63 +33107,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c24f4ba8953bb9b48bdb8931aa8d4003, type: 3}
---- !u!1001 &6996145879079406741
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.07
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.71
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 44.83
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932276646262116709, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6704691128403397457, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
-      propertyPath: m_Name
-      value: Asteroid
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9b33d218cea38e0409bfc60b8d773977, type: 3}
 --- !u!1001 &8420139620652782789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33366,9 +33195,6 @@ SceneRoots:
   - {fileID: 28965827}
   - {fileID: 8420139620652782789}
   - {fileID: 1004349661}
-  - {fileID: 1090964998}
-  - {fileID: 750632783}
-  - {fileID: 6996145879079406741}
   - {fileID: 2042506963}
   - {fileID: 6822802387001379873}
   - {fileID: 1641615280}
