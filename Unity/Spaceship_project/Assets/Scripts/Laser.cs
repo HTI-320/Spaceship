@@ -3,11 +3,11 @@ using UnityEngine;
 public class Laser : MonoBehaviour
 {
     public float speed = 60f;
-    public float lifetime = 3f;
+    public float lifetime = 6f;
+    public int damage = 1;
 
     void Start()
     {
-        // Automatically remove the laser after a few seconds if it misses
         Destroy(gameObject, lifetime);
     }
 
@@ -18,10 +18,15 @@ public class Laser : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Asteroid"))
+        if (other.CompareTag("Asteroid") || other.CompareTag("BlackHole"))
         {
-            Destroy(other.gameObject); // Destroy the asteroid
-            Destroy(gameObject);       // Destroy the laser
+            Asteroid target = other.GetComponentInParent<Asteroid>();
+            if (target != null)
+            {
+                target.TakeDamage(damage);
+            }
+
+            Destroy(gameObject);
         }
     }
 }

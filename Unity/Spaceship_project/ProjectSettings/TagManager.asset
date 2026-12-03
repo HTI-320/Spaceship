@@ -6,6 +6,8 @@ TagManager:
   tags:
   - SkyboxCamera
   - Asteroid
+  - BlackHole
+  - BigPlanet
   layers:
   - Default
   - TransparentFX
