@@ -52,27 +52,27 @@ cd Spaceship
 ### Branch Strategy
 
 - `main` contains the final, stable release version of the project.
-- `development` contains the latest tested and working development code.
+- `UnityBranch` contains the latest tested and working development code.
 - New features are developed in separate feature branches created from `development`.
-- Feature branches are merged back into `development` after testing.
-- At project completion, `development` will be merged into `main`.
+- Feature branches are merged back into `UnityBranch` after testing.
+- At project completion, `UnityBranch` will be merged into `main`.
 
 ### Start Working
 
 Switch to the development branch and pull the latest changes:
 
 ```bash
-git checkout development
-git pull origin development
+git checkout UnityBranch
+git pull origin UnityBranch
 ```
 
 ### Create a Feature Branch
 
-Create a new branch from `development`:
+Create a new branch from `UnityBranch`:
 
 ```bash
-git checkout development
-git pull origin development
+git checkout UnityBranch
+git pull origin UnityBranch
 git checkout -b feature/spaceship-controls
 ```
 
@@ -101,20 +101,20 @@ git push -u origin feature/player-movement
 ### Merge Process
 
 1. Push your feature branch.
-2. Open a Pull Request into `development`.
+2. Open a Pull Request into `UnityBranch`.
 3. Test the changes.
-4. Merge into `development` when approved.
+4. Merge into `UnityBranch` when approved.
 
 ### Updating Your Branch
 
-Before continuing work, get the latest changes from `development`:
+Before continuing work, get the latest changes from `UnityBranch`:
 
 ```bash
-git checkout development
-git pull origin development
+git checkout UnityBranch
+git pull origin UnityBranch
 
 git checkout feature/player-movement
-git merge development
+git merge UnityBranch
 ```
 
 ## Git Guidelines
