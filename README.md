@@ -53,13 +53,13 @@ cd Spaceship
 
 - `main` contains the final, stable release version of the project.
 - `UnityBranch` contains the latest tested and working development code.
-- New features are developed in separate feature branches created from `development`.
+- New features are developed in separate feature branches created from `UnityBranch`.
 - Feature branches are merged back into `UnityBranch` after testing.
 - At project completion, `UnityBranch` will be merged into `main`.
 
 ### Start Working
 
-Switch to the development branch and pull the latest changes:
+Switch to the UnityBranch branch and pull the latest changes:
 
 ```bash
 git checkout UnityBranch
