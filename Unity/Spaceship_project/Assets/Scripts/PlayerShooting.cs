@@ -13,6 +13,11 @@ public class PlayerShooting : MonoBehaviour
 
     void Update()
     {
+        if (StartGame.ShouldSuppressPlayerFire)
+        {
+            return;
+        }
+
         bool mouseFire = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
         bool keyFire = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
         bool joyFire = ArduinoInput.Instance != null && ArduinoInput.Instance.Fire2Down;
