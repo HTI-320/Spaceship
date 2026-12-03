@@ -43,6 +43,8 @@ public class PlayerHealth : MonoBehaviour
         }
         else if (other.CompareTag("BlackHole") || other.CompareTag("BigPlanet"))
         {
+            // instantiate the particle effect
+            Instantiate(impact, transform.position, transform.rotation);
             TakeDamage(maxHealth); // Instant Game Over
         }
     }
